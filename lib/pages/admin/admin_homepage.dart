@@ -16,6 +16,11 @@ class AdminHomePage extends StatelessWidget {
         title: const Text('Admin Home'),
         actions: [
           IconButton(
+            icon: const Icon(Icons.lock_outline),
+            onPressed: () =>
+                Navigator.pushNamed(context, AppRoutes.changePassword),
+          ),
+          IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () {
               context.read<AuthViewModel>().logout();

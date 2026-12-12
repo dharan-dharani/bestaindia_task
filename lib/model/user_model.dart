@@ -23,6 +23,22 @@ class UserModel {
     );
   }
 
+  UserModel copyWith({
+    String? uid,
+    String? email,
+    String? password,
+    String? role,
+    String? name,
+  }) {
+    return UserModel(
+      uid: uid ?? this.uid,
+      email: email ?? this.email,
+      password: password ?? this.password,
+      role: role ?? this.role,
+      name: name ?? this.name,
+    );
+  }
+
   Map<String, dynamic> toMap() {
     return {
       'email': email,
