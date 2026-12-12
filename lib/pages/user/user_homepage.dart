@@ -73,7 +73,14 @@ class UserHomePage extends StatelessWidget {
               itemCount: productVm.products.length,
               padding: const EdgeInsets.all(12),
               itemBuilder: (context, index) {
-                return ProductCard(product: productVm.products[index]);
+                return GestureDetector(
+                  onTap: () => Navigator.pushNamed(
+                    context,
+                    AppRoutes.productDetail,
+                    arguments: productVm.products[index].id,
+                  ),
+                  child: ProductCard(product: productVm.products[index]),
+                );
               },
             ),
           );
