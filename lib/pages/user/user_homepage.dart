@@ -131,7 +131,7 @@ class ProductCard extends StatelessWidget {
               imageUrl: product.thumbnail,
               height: 180,
               width: double.infinity,
-              fit: BoxFit.cover,
+              fit: BoxFit.contain,
               placeholder: (context, url) => Container(
                 height: 180,
                 color: Colors.grey[200],

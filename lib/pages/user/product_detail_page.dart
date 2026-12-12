@@ -27,6 +27,7 @@ class ProductDetailPage extends StatelessWidget {
         builder: (context, productVm, _) {
           if (productVm.isDetailLoading) {
             return Scaffold(
+              backgroundColor: Colors.grey[50],
               appBar: AppBar(title: const Text('Product Details')),
               body: const Center(child: CircularProgressIndicator()),
             );
@@ -34,6 +35,7 @@ class ProductDetailPage extends StatelessWidget {
 
           if (productVm.detailError != null) {
             return Scaffold(
+              backgroundColor: Colors.grey[50],
               appBar: AppBar(title: const Text('Product Details')),
               body: Center(
                 child: Column(
@@ -69,12 +71,16 @@ class ProductDetailPage extends StatelessWidget {
 
           final product = productVm.selectedProduct;
           if (product == null) {
-            return const Scaffold(
-              body: Center(child: Text('Product not found')),
+            return Scaffold(
+              backgroundColor: Colors.grey[50],
+              body: const Center(child: Text('Product not found')),
             );
           }
 
-          return _ProductDetailBody(product: product);
+          return Scaffold(
+            backgroundColor: Colors.grey[50],
+            body: _ProductDetailBody(product: product),
+          );
         },
       ),
     );
