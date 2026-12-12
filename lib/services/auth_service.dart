@@ -87,9 +87,10 @@ class AuthService {
   Future<void> updateUser(UserModel user) async {
     final data = user.toMap();
     final password = data['password'] as String? ?? '';
-    if (password.isNotEmpty) {
+    final algoPrefix = '${HashService.config.algorithm}\$';
+    if (password.isNotEmpty && !password.startsWith(algoPrefix)) {
       data['password'] = HashService.hashPassword(password);
-    } else {
+    } else if (password.isEmpty) {
       data.remove('password');
     }
     await _firestore.collection('users').doc(user.uid).update(data);

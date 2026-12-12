@@ -103,7 +103,7 @@ class AdminHomePage extends StatelessWidget {
   void _showEditDialog(BuildContext context, UserModel user) {
     final nameController = TextEditingController(text: user.name);
     final emailController = TextEditingController(text: user.email);
-    final passwordController = TextEditingController(text: user.password);
+    final passwordController = TextEditingController();
     final formKey = GlobalKey<FormState>();
 
     showDialog(
@@ -135,12 +135,10 @@ class AdminHomePage extends StatelessWidget {
                   ),
                   CommonTextField(
                     controller: passwordController,
-                    labelText: 'Password',
+                    labelText: 'New Password (leave blank to keep)',
                     prefixIcon: Icons.lock,
                     obscureText: true,
-                    validator: (value) => (value == null || value.isEmpty)
-                        ? 'Enter password'
-                        : null,
+                    validator: (value) => null,
                   ),
                 ],
               ),
