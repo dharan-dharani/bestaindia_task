@@ -12,13 +12,11 @@ class ProductDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final id = productId ??
-        (ModalRoute.of(context)?.settings.arguments as int?);
+    final id =
+        productId ?? (ModalRoute.of(context)?.settings.arguments as int?);
 
     if (id == null) {
-      return const Scaffold(
-        body: Center(child: Text('Invalid product')),
-      );
+      return const Scaffold(body: Center(child: Text('Invalid product')));
     }
 
     return ChangeNotifierProvider(
@@ -27,7 +25,7 @@ class ProductDetailPage extends StatelessWidget {
         builder: (context, productVm, _) {
           if (productVm.isDetailLoading) {
             return Scaffold(
-              backgroundColor: Colors.grey[50],
+              backgroundColor: Colors.grey.shade50,
               appBar: AppBar(title: const Text('Product Details')),
               body: const Center(child: CircularProgressIndicator()),
             );
@@ -35,7 +33,7 @@ class ProductDetailPage extends StatelessWidget {
 
           if (productVm.detailError != null) {
             return Scaffold(
-              backgroundColor: Colors.grey[50],
+              backgroundColor: Colors.grey.shade50,
               appBar: AppBar(title: const Text('Product Details')),
               body: Center(
                 child: Column(
@@ -72,13 +70,13 @@ class ProductDetailPage extends StatelessWidget {
           final product = productVm.selectedProduct;
           if (product == null) {
             return Scaffold(
-              backgroundColor: Colors.grey[50],
+              backgroundColor: Colors.grey.shade50,
               body: const Center(child: Text('Product not found')),
             );
           }
 
           return Scaffold(
-            backgroundColor: Colors.grey[50],
+            backgroundColor: Colors.grey.shade50,
             body: _ProductDetailBody(product: product),
           );
         },
@@ -255,6 +253,7 @@ class _ProductDetailBody extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     Row(
+                      spacing: 8,
                       children: [
                         Expanded(
                           child: _buildInfoChip(
@@ -513,12 +512,9 @@ class _ProductDetailBody extends StatelessWidget {
     required String label,
   }) {
     return Container(
+      margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
       padding: const EdgeInsets.symmetric(vertical: 10),
-      decoration: BoxDecoration(
-        color: Colors.grey[50],
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.grey[200]!),
-      ),
+
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
