@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "998807088053",
+    "project_id": "bestaindia-task",
+    "storage_bucket": "bestaindia-task.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:998807088053:android:845cf5a3d9128b3cd287fc",
+        "android_client_info": {
+          "package_name": "com.example.bestaindia_task"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "998807088053-in7gi39f833pcoo8it4ef8l9vcqtope8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlF6CPW4nu9262n_JPY2HJTPC8OFWbYmA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "998807088053-in7gi39f833pcoo8it4ef8l9vcqtope8.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
