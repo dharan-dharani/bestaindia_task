@@ -30,6 +30,6 @@ class AppRoutes {
     admin: (_) => const AdminHomePage(),
     user: (_) => const UserHomePage(),
     userCreation: (_) => const UserCreationPage(),
-    productDetail: (_) => const ProductDetailPage(productId: 1),
+    productDetail: (_) => const ProductDetailPage(),
   };
 }

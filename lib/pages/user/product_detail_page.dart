@@ -69,16 +69,12 @@ class ProductDetailPage extends StatelessWidget {
 
           final product = productVm.selectedProduct;
           if (product == null) {
-            return Scaffold(
-              backgroundColor: Colors.grey.shade50,
-              body: const Center(child: Text('Product not found')),
+            return const Scaffold(
+              body: Center(child: Text('Product not found')),
             );
           }
 
-          return Scaffold(
-            backgroundColor: Colors.grey.shade50,
-            body: _ProductDetailBody(product: product),
-          );
+          return _ProductDetailBody(product: product);
         },
       ),
     );
