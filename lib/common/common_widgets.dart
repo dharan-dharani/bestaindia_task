@@ -4,6 +4,7 @@ class CommonTextField extends StatefulWidget {
   final TextEditingController? controller;
   final String labelText;
   final IconData? prefixIcon;
+  final Widget? suffixIcon;
   final bool obscureText;
   final TextInputType? keyboardType;
   final String? Function(String?)? validator;
@@ -14,6 +15,7 @@ class CommonTextField extends StatefulWidget {
     this.controller,
     required this.labelText,
     this.prefixIcon,
+    this.suffixIcon,
     this.obscureText = false,
     this.keyboardType,
     this.validator,
@@ -45,16 +47,20 @@ class _CommonTextFieldState extends State<CommonTextField> {
         labelText: widget.labelText,
         prefixIcon: widget.prefixIcon != null ? Icon(widget.prefixIcon) : null,
         border: const OutlineInputBorder(),
-        suffixIcon: widget.prefixIcon == Icons.lock
-            ? IconButton(
-                icon: Icon(
-                  _obscureText ? Icons.visibility_off : Icons.visibility,
-                ),
-                onPressed: () {
-                  setState(() => _obscureText = !_obscureText);
-                },
-              )
-            : null,
+        suffixIcon:
+            widget.suffixIcon ??
+            (widget.obscureText
+                ? IconButton(
+                    icon: Icon(
+                      _obscureText ? Icons.visibility : Icons.visibility_off,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _obscureText = !_obscureText;
+                      });
+                    },
+                  )
+                : null),
       ),
     );
   }

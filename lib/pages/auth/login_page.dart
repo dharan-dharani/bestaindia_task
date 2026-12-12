@@ -120,6 +120,12 @@ class _LoginPageState extends State<LoginPage> {
                     textAlign: TextAlign.center,
                   ),
                 ],
+                const SizedBox(height: 12),
+                TextButton(
+                  onPressed: () =>
+                      Navigator.pushNamed(context, AppRoutes.forgotPassword),
+                  child: const Text('Forgot Password?'),
+                ),
               ],
             ),
           ),

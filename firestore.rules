@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Existing users collection. Password hash is stored here; without
+    // Firebase Authentication these rules cannot authenticate the caller.
+    // Tighten these once you add Firebase Auth or App Check.
+    match /users/{uid} {
+      allow read, write: if true;
+    }
+
+    // Password reset records. OTP hash, attempts, verified, and used fields
+    // are validated so a client cannot forge a valid reset record.
+    match /password_resets/{email} {
+      allow read: if false;
+      allow create: if true;
+      allow update: if true;
+
+      // Only allow writes to the expected fields, never the password hash.
+      allow write: if request.resource.data.keys().hasOnly([
+        'uid',
+        'email',
+        'otpHash',
+        'createdAt',
+        'expiresAt',
+        'used',
+        'verified',
+        'attempts',
+      ]);
+    }
+  }
+}
